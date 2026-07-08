@@ -37,6 +37,18 @@ Delete those default profiles. Add a new profile and select PAC file, import the
 Using a url of this file also works: [https://raw.githubusercontent.com/yishanhe/scholar-pac/master/scholar.pac](https://raw.githubusercontent.com/yishanhe/scholar-pac/master/scholar.pac).
 Name this profile and save it.
 
+## Setup Firefox
+Firefox has built‑in PAC file support, so no extension is required.
+
+1. Open Firefox and go to **Settings** → scroll down to **Proxy Settings** → click **Configure Proxy**.
+2. Select **Automatic proxy configuration URL**.
+3. Paste the raw URL of this file into the input field:  
+   `https://raw.githubusercontent.com/fbartelt/scholar-pac/master/scholar.pac`
+4. **Important**: Make sure the checkbox **"Proxy DNS when using SOCKS v5"** is checked. This ensures all domain name lookups go through the SSH tunnel, which is required for institutional access to work properly.
+5. Click **OK** to save.
+
+Firefox will now automatically route academic sites through the proxy and everything else directly.
+
 ## Usage
 First, start your tunnel `ssh -f -N tunnel-name` (You can use an alias if you find inputing `ssh -f -N` annoying.)
 This will run in background.
